@@ -4,7 +4,9 @@
 
 Release Kit is a browser tool for independent musicians and small film studios. It turns two files into a vertical reel, a YouTube thumbnail, a release page and a lyric card. No account, no server, no build step.
 
-Made by **Lakshya Jain**.
+**Live:** https://releasekit-studio.vercel.app/
+
+Made by [**Lakshya Jain**](https://www.linkedin.com/in/lakshya-jain-490ab9211/).
 
 ![The start screen](docs/start.png)
 
