@@ -1,0 +1,29 @@
+name: Release bot
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: release-bot
+jobs:
+  post:
+    if: vars.YT_CHANNEL_ID != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node bot/release-bot.mjs
+        env:
+          YT_CHANNEL_ID: ${{ vars.YT_CHANNEL_ID }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+      - name: Remember what was posted
+        if: always()
+        run: |
+          [ -f bot/seen.json ] || exit 0
+          git config user.name "release-bot"
+          git config user.email "release-bot@users.noreply.github.com"
+          git add bot/seen.json
+          git diff --cached --quiet || (git commit -m "Update posted videos" && git push)

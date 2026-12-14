@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Release Kit: one idea, a whole release</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Release Kit</h1>
+  <a id="author" target="_blank" rel="noopener">Made by Lakshya Jain</a>
+  <nav aria-label="Steps">
+    <button type="button" data-step="idea">1. Idea</button>
+    <button type="button" data-step="copy">2. Copy</button>
+    <button type="button" data-step="art">3. Art and sound</button>
+    <button type="button" data-step="page">4. Page</button>
+    <button type="button" data-step="share">5. Share</button>
+  </nav>
+  <button type="button" id="home" class="main">Back to my release</button>
+  <button type="button" id="reset">Start new</button>
+  <button type="button" id="demo">Try an example</button>
+</header>
+<section id="welcome">
+  <h2>Your song in. A release out.</h2>
+  <p>Add your cover art and your song. You get a reel, a thumbnail and a release page.</p>
+  <div class="drops">
+    <label class="drop" id="dropCover"><input type="file" id="startCover" accept="image/png,image/jpeg,image/webp"><strong>Cover art</strong><span id="coverName">Drop an image or click</span></label>
+    <label class="drop" id="dropSong"><input type="file" id="startSong" accept="audio/*"><strong>Song</strong><span id="songName">Drop an audio file or click</span></label>
+  </div>
+  <div class="row">
+    <label>Title<input id="startTitle" placeholder="Name of the song or film"></label>
+    <label>Artist or studio<input id="startStudio"></label>
+  </div>
+  <button type="button" id="make" class="main">Make my release</button>
+  <p id="startStatus" class="status" role="status"></p>
+  <p class="ways"><button type="button" id="showExample">See an example</button><button type="button" id="wordsOnly">I only need titles and a description</button></p>
+</section>
+<main>
+<div class="desk">
+  <div class="scroll">
+  <section data-panel="ready" hidden>
+    <h2>Your release is ready</h2>
+    <div id="themeSlot"></div>
+    <div class="downloads">
+      <button type="button" id="getReel" class="main">Download reel</button>
+      <button type="button" data-save="saveThumb">Download thumbnail</button>
+      <button type="button" data-save="download">Download release page</button>
+    </div>
+    <p id="readyStatus" class="status" role="status"></p>
+    <h3>Make it even better</h3>
+    <div class="more">
+      <button type="button" data-more="living" data-go="page"><strong>Living page</strong><span>Your page plays the song, with karaoke lyrics</span><em>Add</em></button>
+      <button type="button" data-more="card" data-go="art"><strong>Lyric card</strong><span>Turn your best line into a post</span><em>Add</em></button>
+      <button type="button" data-more="lyrics" data-go="art"><strong>Add lyrics</strong><span>Words on your reel, in time</span><em>Add</em></button>
+      <button type="button" data-more="titles" data-go="idea"><strong>Get YouTube titles</strong><span>AI titles, description, hashtags</span><em>Add</em></button>
+      <button type="button" data-more="details" data-go="page"><strong>Add links and credits</strong><span>Spotify, video and your team</span><em>Add</em></button>
+      <button type="button" data-more="discord" data-go="share"><strong>Announce it</strong><span>Post it to your Discord</span><em>Add</em></button>
+    </div>
+  </section>
+  <section data-panel="idea">
+    <h2>What are you releasing?</h2>
+    <form id="ideaForm">
+      <div class="row">
+        <label>Type<select id="kind"><option value="song">Song</option><option value="film">Short film</option></select></label>
+        <label>Copy language<select id="language"><option>English</option><option>Hindi</option><option>Hinglish</option></select></label>
+      </div>
+      <div class="row">
+        <label>Title<input id="title" placeholder="Paper Boats"></label>
+        <label>Artist or studio<input id="studio"></label>
+      </div>
+      <label>Topic and mood<textarea id="topic" rows="2" required placeholder="Monsoon childhood memories, warm and nostalgic"></textarea></label>
+      <details>
+        <summary>AI settings (Google Gemini)</summary>
+        <label>API key<input id="key" type="password" autocomplete="off"></label>
+        <label class="check"><input type="checkbox" id="remember"> Remember the key on this computer</label>
+        <label>Model<input id="model" value="gemini-3.8-flash"></label>
+        <p class="hint">Get a free key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>. It is sent only to Google. Free-tier input may be used by Google to improve its products.</p>
+      </details>
+      <div class="actions">
+        <button id="generate" class="main">Write with AI</button>
+        <button type="button" id="template">Quick draft without AI</button>
+      </div>
+      <p id="status" class="status" role="status"></p>
+    </form>
+  </section>
+  <section data-panel="copy" hidden>
+    <h2>Your words</h2>
+    <p class="empty">Nothing written yet. Go to Idea and press "Write with AI" or "Quick draft".</p>
+    <div id="results" hidden>
+      <h3>Titles <small>pick one</small></h3>
+      <ul id="titles"></ul>
+      <h3>Description <button type="button" class="copy" data-copy="ytText">Copy with hashtags</button></h3>
+      <pre id="ytText"></pre>
+      <h3>Instagram caption <button type="button" class="copy" data-copy="caption">Copy</button></h3>
+      <p id="caption"></p>
+      <h3>Thumbnail idea</h3>
+      <p id="thumbnail"></p>
+    </div>
+  </section>
+  <section data-panel="art" hidden>
+    <h2>Add the art and sound</h2>
+    <input type="hidden" id="theme" value="night">
+    <div class="themes" role="group" aria-label="Template">
+      <button type="button" data-theme="night" aria-pressed="false"><i></i>Night</button>
+      <button type="button" data-theme="cinema" aria-pressed="false"><i></i>Cinema</button>
+      <button type="button" data-theme="bold" aria-pressed="false"><i></i>Bold poster</button>
+      <button type="button" data-theme="clean" aria-pressed="false"><i></i>Clean</button>
+    </div>
+    <div class="magic"><button type="button" id="magic" class="main">Magic: make my reel</button><span id="magicStatus" class="status" role="status">Add a cover and a song first.</span></div>
+    <div class="row">
+      <label>Cover image<input id="coverFile" type="file" accept="image/png,image/jpeg,image/webp"></label>
+      <label>Song or trailer audio<input id="audioFile" type="file" accept="audio/*"></label>
+    </div>
+    <label>Lyrics for the reel, one line per row<textarea id="lyrics" rows="4" placeholder="Paste your lyrics here"></textarea></label>
+    <div class="actions timing"><button type="button" id="director">Ask the AI art director</button><span id="artStatus" class="status" role="status">Uses your Gemini key to read the cover.</span></div>
+    <div class="actions timing"><button type="button" id="tap">Time the lyrics</button><span id="lyricStatus" class="status" role="status">Untimed lines are spread evenly.</span></div>
+      <div class="row">
+        <label>Accent colour<input id="accent" type="color" value="#ffb627"></label>
+        <label>Atmosphere<select id="air"><option value="rain">Rain</option><option value="embers">Embers</option><option value="none">Clear</option></select></label>
+        <label>Beat effects<select id="beats"><option value="on">On</option><option value="off">Off</option></select></label>
+        <label>Release date<input id="date" type="date"></label>
+      </div>
+  </section>
+  <section data-panel="page" hidden>
+    <h2>Details for the release page</h2>
+    <form id="pageForm">
+      <label>Play the song on the page<select id="living"><option value="off">No</option><option value="on">Yes, with pulsing cover and lyrics</option></select></label>
+      <p class="hint">The song is saved inside the page file, so anyone with the page can save the song too.</p>
+      <label>Opening countdown on the page<select id="premiere"><option value="off">Off</option><option value="on">3, 2, 1 premiere</option></select></label>
+      <label>Tagline<input id="tagline"></label>
+      <label>YouTube or Vimeo link<input id="video" type="url" placeholder="https://youtu.be/…"></label>
+      <label>Audio file link for the page (optional)<input id="audio" type="url" placeholder="https://…/song.mp3"></label>
+      <label>About<textarea id="description" rows="4"></textarea></label>
+      <label>Credits, one "Role: Name" per line<textarea id="credits" rows="3" placeholder="Director: Your Name"></textarea></label>
+      <label>Links, one "Label: URL" per line<textarea id="links" rows="3" placeholder="Spotify: https://…"></textarea></label>
+    </form>
+  </section>
+  <section data-panel="share" hidden>
+    <h2>Download and announce</h2>
+    <p class="hint">Record the reel from the preview. Then save the rest here.</p>
+    <div class="actions saves"><button type="button" data-save="saveThumb">Download thumbnail</button><button type="button" data-save="download">Download release page</button></div>
+    <label>Discord webhook link<input id="webhook" type="password" autocomplete="off" placeholder="https://discord.com/api/webhooks/…"></label>
+    <button type="button" id="post">Post to Discord</button>
+    <p id="postStatus" class="status" role="status"></p>
+    <p class="hint">To post new YouTube uploads automatically, set up the release bot described in the README.</p>
+  </section>
+  </div>
+  <div class="pager"><button type="button" id="back">Back</button><button type="button" id="next" class="main">Next</button></div>
+</div>
+
+<div class="stage">
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" aria-selected="true" data-tab="reel">Reel</button>
+    <button type="button" role="tab" aria-selected="false" data-tab="thumb">Thumbnail</button>
+    <button type="button" role="tab" aria-selected="false" data-tab="page">Release page</button>
+    <button type="button" role="tab" aria-selected="false" data-tab="card">Lyric card</button>
+  </div>
+  <div class="panel" id="reelPanel">
+    <div class="screen"><canvas id="reel" width="720" height="1280" aria-label="Reel preview"></canvas></div>
+    <div class="controls">
+      <button type="button" id="play">Play</button>
+      <label>Look<select id="look"><option value="poster">Poster</option><option value="vinyl">Vinyl</option><option value="film">Film</option></select></label>
+      <label>Start at (sec)<input id="start" type="number" min="0" value="0"></label>
+      <label>Length<select id="length"><option value="15">15 s</option><option value="30">30 s</option><option value="6">6 s</option></select></label>
+      <button type="button" id="record" class="main">Record reel</button>
+    </div>
+    <p id="reelStatus" class="status" role="status">Add a song, or try the example.</p>
+  </div>
+  <div class="panel" id="thumbPanel" hidden>
+    <div class="screen"><canvas id="thumb" width="1280" height="720" aria-label="Thumbnail preview"></canvas></div>
+    <button type="button" id="saveThumb" class="main">Download thumbnail</button>
+  </div>
+  <div class="panel" id="cardPanel" hidden>
+    <div class="screen"><canvas id="card" width="1080" height="1350" aria-label="Lyric card preview"></canvas></div>
+    <div class="controls"><label class="pick">Line<select id="cardLine"></select></label><button type="button" id="saveCard" class="main">Download lyric card</button></div>
+  </div>
+  <div class="panel" id="pagePanel" hidden>
+    <iframe id="preview" title="Release page preview"></iframe>
+    <button type="button" id="download" class="main">Download page</button>
+  </div>
+</div>
+</main>
+<script src="lib.js"></script>
+<script src="studio.js"></script>
+<script src="app.js"></script>
+<script src="ui.js"></script>
+<script src="magic.js"></script>
+<script src="start.js"></script>
+</body>
+</html>

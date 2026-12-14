@@ -1,0 +1,120 @@
+/* Screening-room ultramarine, marigold and rani pink: hand-painted cinema posters. */
+@font-face{font-family:Display;src:url(fonts/display.woff2) format("woff2");font-weight:200 800}
+@font-face{font-family:Body;src:url(fonts/body.woff2) format("woff2");font-weight:400 700}
+:root{--ground:#140f3a;--desk:#1e1752;--field:#2a2169;--ink:#f6f3ff;--mute:#b4addc;--gold:#ffb627;--pink:#ff3d7f;--display:Display,system-ui,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{color-scheme:dark}
+body{margin:0;background:var(--ground);color:var(--ink);font:15px/1.55 Body,system-ui,sans-serif}
+body{height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;align-items:center;gap:1.5rem;padding:.75rem 1.25rem}
+header h1{margin:0;font:800 1.6rem/1 var(--display);letter-spacing:-.02em}
+nav{display:flex;flex:1;justify-content:center;gap:.25rem;overflow-x:auto}
+nav button{border-color:transparent;color:var(--mute);white-space:nowrap}
+nav button[aria-current=step]{background:var(--field);color:var(--ink)}
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(20rem,30rem) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:1.25rem;padding:0 1.25rem 1.25rem}
+.desk{display:flex;flex-direction:column;min-height:0;background:var(--desk);border-radius:12px}
+.scroll{flex:1;min-height:0;overflow-y:auto;padding:1.25rem 1.5rem}
+.pager{display:flex;justify-content:space-between;padding:.75rem 1.5rem;border-top:2px solid var(--field)}
+.magic{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-bottom:1.25rem}
+.magic .main{background:var(--pink);border-color:var(--pink);font-size:1.05rem}
+.themes{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-bottom:1rem}
+.themes button{display:flex;flex-direction:column;align-items:center;gap:.35rem;padding:.4rem;font-size:.8rem}
+.themes i{width:100%;height:2.6rem;border-radius:3px}
+.themes [data-theme=night] i{background:linear-gradient(160deg,#3b2f9a,#140f3a)}
+.themes [data-theme=cinema] i{background:linear-gradient(#000 22%,#4a4335 22% 78%,#000 78%)}
+.themes [data-theme=bold] i{background:linear-gradient(135deg,#ffb627 60%,#120a2a 60%)}
+.themes [data-theme=clean] i{background:#f7f7f5}
+.themes button[aria-pressed=true]{border-color:var(--pink);background:var(--field)}
+.saves{margin:0 0 1.5rem}
+.empty{color:var(--mute)}
+.empty:has(+ #results:not([hidden])){display:none}
+h2{margin:0 0 1.25rem;font:700 1.6rem/1.1 var(--display)}
+h3{margin:1.5rem 0 .5rem;font-size:.95rem}
+h3 small{color:var(--mute);font-weight:400}
+label{display:block;flex:1;min-width:7rem;margin-bottom:.85rem;color:var(--mute);font-size:.85rem}
+input,select,textarea{display:block;width:100%;margin-top:.3rem;padding:.65rem .75rem;border:1px solid transparent;border-radius:6px;background:var(--field);color:var(--ink);font:inherit}
+input[type=color]{height:2.75rem;padding:.25rem}
+input::placeholder,textarea::placeholder{color:#8a82bd}
+.check input{display:inline;width:auto;margin-right:.4rem}
+.row{display:flex;flex-wrap:wrap;gap:0 .75rem}
+button{padding:.65rem 1.15rem;border:2px solid var(--field);border-radius:6px;background:transparent;color:var(--ink);font:600 .95rem Body,system-ui,sans-serif;cursor:pointer}
+button:hover{border-color:var(--gold)}
+button.main{background:var(--gold);border-color:var(--gold);color:var(--ground)}
+button:disabled{opacity:.5;cursor:wait}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.timing{align-items:center;margin:0 0 1.25rem}
+.copy{margin-left:.5rem;padding:.2rem .6rem;font-size:.75rem}
+.actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+a{color:var(--gold)}
+.hint,.status{color:var(--mute);font-size:.85rem}
+.status.error{color:var(--pink);font-weight:600}
+#titles{list-style:none;margin:0;padding:0}
+#titles button{display:flex;justify-content:space-between;gap:1rem;width:100%;margin-bottom:.4rem;text-align:left}
+#titles button[aria-pressed=true]{border-color:var(--pink);background:var(--field)}
+#titles small{color:var(--mute);white-space:nowrap}
+pre{margin:0;padding:.85rem;border-radius:6px;background:var(--field);font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
+.stage{display:flex;flex-direction:column;min-width:0;min-height:0;text-align:center}
+.tabs{display:flex;justify-content:center;gap:.25rem;margin-bottom:.75rem}
+.tabs button{border-color:transparent;padding:.35rem 1rem;font:700 1.05rem var(--display)}
+.tabs button[aria-selected=true]{border-color:transparent transparent var(--pink);border-radius:0}
+.panel{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;gap:.6rem}
+.panel>button{flex:none}
+canvas{display:block;border-radius:12px;box-shadow:0 30px 60px -30px #000}
+.screen{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;container-type:size}
+#reel{height:100cqh;width:auto;max-width:100%;object-fit:contain}
+#thumb{width:min(100cqw,177.7cqh);height:auto}
+#card{width:min(100cqw,80cqh);height:auto}
+.controls label.pick{flex:0 1 18rem}
+.controls{display:flex;flex-wrap:wrap;justify-content:center;align-items:end;gap:.6rem;text-align:left}
+.controls label{flex:0 0 6.5rem;min-width:0;margin:0}
+.panel .status{margin:0}
+#preview{flex:1;min-height:0;width:100%;border:0;border-radius:12px}
+/* ready screen: each choice says what you get */
+.more{display:flex;flex-direction:column;gap:.5rem}
+.more button{display:grid;grid-template-columns:1fr auto;gap:0 .75rem;align-items:center;text-align:left;background:var(--field);border-color:transparent}
+.more span{grid-column:1;color:var(--mute);font-weight:400;font-size:.82rem}
+.more em{grid-column:2;grid-row:1/3;font-style:normal;color:var(--gold)}
+.more .done em{color:var(--mute)}
+.simple #home,.welcoming #home{display:none}
+/* everything on the ready screen fits a laptop without scrolling */
+.simple .scroll{padding:1rem 1.25rem}
+.simple .scroll h2{margin-bottom:.75rem;font-size:1.4rem}
+.simple h3{margin:.75rem 0 .5rem}
+.simple .downloads{display:grid;grid-template-columns:1fr 1fr;margin-top:0;gap:.5rem}
+.simple .downloads button{padding:.55rem;font-size:.85rem}
+.simple #getReel{grid-column:1/-1;padding:.7rem;font-size:1rem}
+.simple #readyStatus{margin:.5rem 0 0;font-size:.8rem}
+.simple .themes i{height:1.8rem}
+.simple .more{display:grid;grid-template-columns:repeat(3,1fr)}
+.simple .more button{grid-template-columns:1fr;align-content:start;gap:.15rem;padding:.55rem .65rem;font-size:.88rem}
+.simple .more span{font-size:.74rem;line-height:1.35}
+.simple .more em{grid-column:1;grid-row:auto;font-size:.8rem}
+#author{align-self:center;color:var(--mute);font-size:.8rem;white-space:nowrap}
+#author[href]{color:var(--gold)}
+.welcoming header{justify-content:space-between}
+/* first visit */
+#welcome{display:none}
+.welcoming{overflow:auto;height:auto;min-height:100dvh}
+.welcoming main,.welcoming nav,.welcoming #reset,.welcoming #demo{display:none}
+.welcoming #welcome{display:block;width:min(100% - 2rem,40rem);margin:auto;background:none;padding:1rem 0 2rem;text-align:center}
+#welcome h2{font-size:clamp(2rem,5vw,3.2rem);line-height:1;margin-bottom:.75rem}
+#welcome>p{color:var(--mute)}
+.drops{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.25rem 0}
+.drop{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.35rem;min-height:8.5rem;margin:0;padding:1rem;border:2px dashed #5a4fb0;border-radius:12px;background:var(--desk);cursor:pointer;overflow-wrap:anywhere}
+.drop:hover,.drop:focus-within{border-color:var(--gold)}
+.drop strong{color:var(--ink);font:700 1.3rem var(--display)}
+.drop.filled{border-style:solid;border-color:var(--gold)}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+#welcome .row{text-align:left}
+#make{width:100%;padding:1rem;font-size:1.15rem}
+.ways{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem}
+.ways button{border:0;text-decoration:underline;color:var(--mute);font-weight:400}
+/* simple view: only what a first-time user needs */
+.simple nav,.simple .pager,.simple .controls label,.simple #demo{display:none}
+.simple nav{display:block;visibility:hidden}
+.downloads{display:flex;flex-direction:column;gap:.6rem;margin-top:.5rem}
+.downloads button{padding:.85rem}
+.simple .themes{margin-bottom:.5rem}
+.simple #record{display:none}
+@media(max-width:900px){body{height:auto;overflow:visible}header{flex-wrap:wrap}nav{order:3;flex-basis:100%;justify-content:flex-start}header #demo{margin-left:auto}main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;padding:0 1rem 1rem}.scroll{overflow:visible}.stage{height:85dvh}}
